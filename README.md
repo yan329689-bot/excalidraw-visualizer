@@ -32,9 +32,36 @@
 
 ## 安装
 
-需要已安装 Git、Python 3，以及能够读取 `SKILL.md` 的 Codex 或其他 Agent。
+### 方法一：把链接发给智能体（推荐）
 
-以 Codex 为例，将仓库克隆到本地 Skills 目录：
+把下面这段话直接发给支持 Skills 的智能体：
+
+```text
+请安装这个 Skill：https://github.com/yan329689-bot/excalidraw-visualizer
+安装完成后读取 SKILL.md，并告诉我安装到了哪里。
+```
+
+智能体需要具备访问 GitHub 和写入本地 Skills 目录的权限。
+
+### 方法二：使用 NPX
+
+电脑已安装 Node.js 时，可以使用通用 Skills 安装器：
+
+```bash
+npx skills add yan329689-bot/excalidraw-visualizer
+```
+
+全局安装到 Codex，并跳过交互确认：
+
+```bash
+npx skills add yan329689-bot/excalidraw-visualizer -g -a codex -y
+```
+
+这里的 `npx` 运行的是通用安装器 `skills`，它会直接读取 GitHub 仓库中的 `SKILL.md`；本仓库本身不需要发布成 npm 包。
+
+### 方法三：手动安装
+
+需要已安装 Git 和 Python 3。以 Codex 为例，将仓库克隆到本地 Skills 目录：
 
 ```bash
 mkdir -p ~/.codex/skills
